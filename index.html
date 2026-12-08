@@ -469,8 +469,6 @@
     }
     return null;
   }
-  function rememberAccount(name) { try { sessionStorage.setItem('sunsetAccount', name); } catch (e) {} }
-  function recalledAccount() { try { return sessionStorage.getItem('sunsetAccount'); } catch (e) { return null; } }
 
   const toggle = document.getElementById('wholesale-toggle');
   const gate = document.getElementById('wholesale-gate');
@@ -486,8 +484,7 @@
     try {
       const account = await findAccount(document.getElementById('gate-name').value);
       if (!account) { gateMsg.textContent = 'Account not found. Contact info@sunseteyewearrepair.com.'; return; }
-      rememberAccount(account);
-      window.location.href = '/pickup';
+      window.location.href = '/pickup?account=' + encodeURIComponent(document.getElementById('gate-name').value.trim());
     } catch (err) {
       gateMsg.textContent = 'Unable to check right now. Please email info@sunseteyewearrepair.com.';
     }

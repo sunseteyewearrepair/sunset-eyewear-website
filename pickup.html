@@ -551,8 +551,6 @@
     }
     return null;
   }
-  function rememberAccount(name) { try { sessionStorage.setItem('sunsetAccount', name); } catch (e) {} }
-  function recalledAccount() { try { return sessionStorage.getItem('sunsetAccount'); } catch (e) { return null; } }
 
   const pgate = document.getElementById('pickup-gate');
   const pmsg = pgate.querySelector('.gate-msg');
@@ -561,21 +559,29 @@
     pgate.hidden = true;
     form.hidden = false;
   }
-  const known = recalledAccount();
-  if (known) unlock(known); else pgate.hidden = false;
-  pgate.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function tryName(typed) {
     pmsg.textContent = 'Checking…';
     try {
-      const account = await findAccount(document.getElementById('gate-name').value);
+      const account = await findAccount(typed);
       if (!account) { pmsg.textContent = 'Account not found. Contact info@sunseteyewearrepair.com.'; return; }
-      rememberAccount(account);
       pmsg.textContent = '';
       unlock(account);
     } catch (err) {
       pmsg.textContent = 'Unable to check right now. Please email info@sunseteyewearrepair.com.';
     }
+  }
+  pgate.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tryName(document.getElementById('gate-name').value);
   });
+
+  // Name typed on the homepage arrives in the link (?account=...) and is checked against the sheet again
+  pgate.hidden = false;
+  const fromHome = new URLSearchParams(window.location.search).get('account');
+  if (fromHome) {
+    document.getElementById('gate-name').value = fromHome;
+    tryName(fromHome);
+  }
 </script>
 </body>
 </html>
