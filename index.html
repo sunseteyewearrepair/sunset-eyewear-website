@@ -462,7 +462,8 @@
     const want = norm(typed);
     if (!want) return null;
     for (const cells of parseCSV(await res.text())) {
-      const names = cells.map(c => c.trim()).filter(Boolean);
+      // A cell may hold several spellings separated by commas, semicolons, slashes or line breaks
+      const names = cells.flatMap(c => c.split(/[,;\/\n]/)).map(c => c.trim()).filter(Boolean);
       if (!names.length || norm(names[0]) === 'accountname') continue;
       if (names.some(n => norm(n) === want)) return names[0];
     }
