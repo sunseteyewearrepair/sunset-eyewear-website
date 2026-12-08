@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunset Eyewear Repair — Opening 2027</title>
+<title>Sunset Eyewear Repair — San Francisco Eyeglass Frame Repair</title>
 <link rel="canonical" href="https://sunseteyewearrepair.com/">
-<meta name="description" content="Sunset Eyewear Repair: precision eyeglass frame repair in San Francisco. Opening 2027. Free pickup and delivery within San Francisco.">
+<meta name="description" content="Sunset Eyewear Repair: precision eyeglass frame repair in San Francisco. Opening January 5, 2027. Open Tuesday and Friday, 11 AM to 5 PM. Free pickup and delivery within San Francisco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -272,6 +272,13 @@
     .repairs .opts { grid-template-columns: 1fr 1fr; }
     header.wrap { padding: 40px 16px 36px; }
   }
+  .banner .hours { display: block; font-size: 1rem; font-weight: 500; margin: 4px 0 2px; opacity: 1; }
+  .cta { text-align: center; margin: -12px 0 36px; }
+  .cta .btn { background: var(--cream); color: var(--red); font-weight: 700; padding: 13px 32px; box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
+  .cta .btn:hover, .cta .btn:focus { background: #fff; color: var(--ink); }
+  .home-link { color: #fff; text-decoration: none; }
+  .back { display: inline-block; color: #fff; font-size: 0.9rem; text-decoration: none; margin-bottom: 18px; }
+  .back:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -289,8 +296,13 @@
 
     <main class="wrap">
       <div class="banner">
-        <strong>OPENING 2027</strong>
+        <strong>OPENING JANUARY 5TH, 2027</strong>
+        <span class="hours">Tuesday &amp; Friday &bull; 11 AM &ndash; 5 PM</span>
         <span>Limited wholesale account availability</span>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="/pickup">Request a Pickup</a>
       </div>
 
       <section aria-labelledby="services">
@@ -315,65 +327,6 @@
 
       <div class="strip">FREE PICKUP &amp; DELIVERY WITHIN SAN FRANCISCO</div>
 
-      <section class="accounts pickup" aria-labelledby="pickup">
-        <h2 id="pickup">Request a Pickup</h2>
-        <p>Wholesale and individual repairs within San Francisco.</p>
-        <p class="small">Free pickup &amp; delivery</p>
-
-        <form id="pickup-form" class="account-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
-
-          <fieldset>
-            <legend>Customer</legend>
-            <div class="choice" role="radiogroup" aria-label="Customer type">
-              <label><input type="radio" name="type" value="Wholesale" required> Wholesale account</label>
-              <label><input type="radio" name="type" value="Individual"> Individual</label>
-            </div>
-            <p class="type-note" data-note hidden></p>
-            <p class="type-prompt" data-prompt>Select one to continue.</p>
-            <div class="after-choice" data-after hidden>
-            <label class="full" data-wholesale>Business name
-              <input type="text" name="business" autocomplete="organization">
-            </label>
-            <label class="full">Contact name
-              <input type="text" name="contact" autocomplete="name" required>
-            </label>
-            <label data-individual>Phone
-              <input type="tel" name="phone" autocomplete="tel">
-            </label>
-            <label data-individual>Email
-              <input type="email" name="email" autocomplete="email">
-            </label>
-            </div>
-          </fieldset>
-
-          <div class="after-choice" data-after hidden>
-
-          <fieldset>
-            <legend>Pickup</legend>
-            <label class="full">Pickup address
-              <span class="addr">
-                <input type="text" name="address" autocomplete="street-address" placeholder="Street address, suite" required>
-                <span class="city">San Francisco, CA</span>
-              </span>
-            </label>
-            <label class="full"><span>Pickup notes <span class="hint">(optional)</span></span>
-              <textarea name="pickup_notes" rows="2" placeholder="Front desk, buzzer code, hours closed"></textarea>
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Frames</legend>
-            <div id="frames" style="display: contents"></div>
-            <button type="button" class="add-frame" id="add-frame">+ Add another frame</button>
-          </fieldset>
-
-          <button class="btn" type="submit">Request Pickup</button>
-          </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
       <section class="accounts" aria-labelledby="business">
         <h2 id="business">Request a Wholesale Account</h2>
         <p>For optical shops and optometry offices.</p>
@@ -391,7 +344,7 @@
             </label>
             <label class="full">Address
               <span class="addr">
-                <input type="text" name="Address" autocomplete="street-address" placeholder="Street address, suite" required>
+                <input type="text" name="Address" autocomplete="street-address" required>
                 <span class="city">San Francisco, CA</span>
               </span>
             </label>
@@ -416,48 +369,9 @@
       </section>
     </main>
 
-    <template id="frame-template">
-      <div class="frame-card">
-        <div class="frame-head">
-          <strong>Frame <span data-num>1</span></strong>
-          <button type="button" class="link-btn" data-remove>Remove</button>
-        </div>
-        <label><span>Client reference <span class="hint" data-ref-hint></span></span>
-          <input type="text" data-field="ref" placeholder="Job #, order # or name">
-        </label>
-        <label>Frame brand, model, and color
-          <input type="text" data-field="frame" placeholder="e.g. Oliver Peoples O'Malley, black">
-        </label>
-        <div class="repairs">
-          <span>Repairs needed</span>
-          <div class="opts">
-            <label><input type="checkbox" value="Weld"> Weld</label>
-            <label><input type="checkbox" value="Acetate mend"> Acetate mend</label>
-            <label><input type="checkbox" value="Bridge mend"> Bridge mend</label>
-            <label><input type="checkbox" value="Hinge repair"> Hinge repair</label>
-            <label><input type="checkbox" value="Spring hinge repair"> Spring hinge</label>
-            <label><input type="checkbox" value="Rivet repair"> Rivet repair</label>
-            <label><input type="checkbox" value="Screw extraction"> Screw extraction</label>
-            <label><input type="checkbox" value="Screw lock"> Screw lock</label>
-            <label><input type="checkbox" value="Nosepad arm addition"> Nosepad arms</label>
-            <label><input type="checkbox" value="Spot polish"> Spot polish</label>
-            <label><input type="checkbox" value="Full polish"> Full polish</label>
-            <label><input type="checkbox" value="Matte finish"> Matte finish</label>
-            <label><input type="checkbox" value="Paint touch-up"> Paint touch-up</label>
-            <label><input type="checkbox" value="AR coating removal"> AR removal</label>
-            <label><input type="checkbox" value="Other / not sure"> Other / not sure</label>
-          </div>
-        </div>
-        <label class="full"><span>Details <span class="hint">(optional)</span></span>
-          <textarea data-field="notes" rows="2" placeholder="Where the break is, parts to keep, deadlines"></textarea>
-        </label>
-        <label class="rush"><input type="checkbox" data-field="rush"> Rush service (+$25)</label>
-      </div>
-    </template>
-
     <footer>
       <a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a>
-      <p class="fine">Sunset Eyewear Repair &bull; San Francisco &bull; Opening 2027</p>
+      <p class="fine">Sunset Eyewear Repair &bull; San Francisco &bull; Tuesday &amp; Friday, 11 AM &ndash; 5 PM</p>
     </footer>
 
   </div>
@@ -502,121 +416,6 @@
     }
   });
 
-  /* ---------- Pickup request ---------- */
-  const MAX_FRAMES = 10;
-  const pickup = document.getElementById('pickup-form');
-  const framesEl = document.getElementById('frames');
-  const tpl = document.getElementById('frame-template');
-  const addBtn = document.getElementById('add-frame');
-  const note = pickup.querySelector('[data-note]');
-  const bizLabel = pickup.querySelector('[data-wholesale]');
-
-  const chosen = () => pickup.querySelector('input[name="type"]:checked');
-  const isWholesale = () => chosen() && chosen().value === 'Wholesale';
-
-  function renumber() {
-    const cards = framesEl.querySelectorAll('.frame-card');
-    cards.forEach((c, i) => {
-      c.querySelector('[data-num]').textContent = i + 1;
-      c.querySelector('[data-remove]').hidden = cards.length === 1;
-    });
-    addBtn.hidden = cards.length >= MAX_FRAMES;
-  }
-
-  function applyType() {
-    const picked = !!chosen();
-    pickup.querySelectorAll('[data-after]').forEach(el => el.hidden = !picked);
-    pickup.querySelector('[data-prompt]').hidden = picked;
-    const w = isWholesale();
-    bizLabel.hidden = !w;
-    bizLabel.querySelector('input').required = picked && w;
-    pickup.querySelectorAll('[data-individual]').forEach(el => {
-      el.hidden = w;
-      const input = el.querySelector('input');
-      if (input) input.required = picked && !w;
-    });
-    note.hidden = w || !picked;
-    note.textContent = w ? '' : 'Repair quote provided upon evaluation.';
-    framesEl.querySelectorAll('.frame-card').forEach(c => {
-      const ref = c.querySelector('[data-field="ref"]');
-      ref.required = w;
-      c.querySelector('[data-ref-hint]').textContent = w ? '' : '(optional)';
-    });
-  }
-
-  function addFrame() {
-    const card = tpl.content.firstElementChild.cloneNode(true);
-    card.querySelector('[data-remove]').addEventListener('click', () => { card.remove(); renumber(); });
-    framesEl.appendChild(card);
-    renumber();
-    applyType();
-  }
-
-  addBtn.addEventListener('click', () => {
-    addFrame();
-    framesEl.lastElementChild.querySelector('input').focus();
-  });
-  // Clicking the selected option again clears the choice
-  let lastType = null;
-  pickup.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('click', () => {
-    if (lastType === r.value) { r.checked = false; lastType = null; }
-    else lastType = r.value;
-    applyType();
-  }));
-  addFrame();
-
-  pickup.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const statusEl = pickup.querySelector('.form-status');
-
-    // Every frame needs at least one repair selected
-    const cards = [...framesEl.querySelectorAll('.frame-card')];
-    const missing = cards.findIndex(c => !c.querySelector('.repairs input:checked'));
-    if (!pickup.checkValidity()) { pickup.reportValidity(); return; }
-    if (missing !== -1) {
-      statusEl.className = 'form-status err';
-      statusEl.textContent = `Select at least one repair for Frame ${missing + 1}.`;
-      cards[missing].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    const f = new FormData(pickup);
-    const w = isWholesale();
-    const who = w ? f.get('business') : f.get('contact');
-    const data = new FormData();
-    data.append('subject', `Pickup Request: ${who} (${cards.length} frame${cards.length > 1 ? 's' : ''})`);
-    if (f.get('botcheck')) data.append('botcheck', 'on');
-    data.append('Customer Type', w ? 'Wholesale' : 'Individual');
-    if (w) data.append('Business Name', f.get('business'));
-    data.append('Contact Name', f.get('contact'));
-    if (!w) {
-      data.append('Phone', f.get('phone'));
-      data.append('email', f.get('email'));
-    }
-    data.append('Pickup Address', `${f.get('address')}, San Francisco, CA`);
-    if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
-    data.append('Number of Frames', cards.length);
-
-    cards.forEach((c, i) => {
-      const n = i + 1;
-      const val = k => c.querySelector(`[data-field="${k}"]`).value.trim();
-      const repairs = [...c.querySelectorAll('.repairs input:checked')].map(x => x.value).join(', ');
-      data.append(`Frame ${n}: Client Reference`, val('ref') || '—');
-      data.append(`Frame ${n}: Brand, Model & Color`, val('frame') || '—');
-      data.append(`Frame ${n}: Repairs`, repairs);
-      if (val('notes')) data.append(`Frame ${n}: Details`, val('notes'));
-      data.append(`Frame ${n}: Rush`, c.querySelector('[data-field="rush"]').checked ? 'Yes' : 'No');
-    });
-
-    if (await send(pickup, data)) {
-      pickup.reset();
-      framesEl.innerHTML = '';
-      addFrame();
-      lastType = null;
-      applyType();
-      statusEl.textContent = 'Pickup request received. A confirmation follows by email or phone.';
-    }
-  });
 </script>
 </body>
 </html>
