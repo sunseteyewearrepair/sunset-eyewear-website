@@ -178,6 +178,72 @@
   }
   .account-form input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
   .account-form .trap { display: none; }
+  .account-form label[hidden], .account-form [data-individual][hidden] { display: none; }
+  .addr { display: flex; flex-direction: column; gap: 5px; }
+  .addr .city { font-weight: 400; font-size: 0.95rem; color: #6b4a33; padding-left: 2px; margin-bottom: 8px; }
+  .account-form select,
+  .account-form input[type="date"],
+  .account-form textarea {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 400;
+    padding: 10px 12px;
+    border: 1.5px solid var(--rule);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+  }
+  .account-form textarea { resize: vertical; min-height: 64px; }
+  .account-form select:focus, .account-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
+  .account-form .hint { font-weight: 400; color: #6b4a33; font-size: 0.8rem; }
+
+  /* Wholesale / individual toggle */
+  .choice { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice label {
+    flex-direction: row; align-items: center; justify-content: center; gap: 8px;
+    border: 1.5px solid var(--rule); border-radius: 10px; background: #fff;
+    padding: 11px 10px; cursor: pointer; font-size: 0.92rem;
+  }
+  .choice label:has(input:checked) { border-color: var(--red); background: #fdeee4; color: var(--red); }
+  .choice input { accent-color: var(--red); }
+  .after-choice { display: contents; }
+  .after-choice[hidden] { display: none; }
+  .type-prompt { grid-column: 1 / -1; font-size: 0.85rem; color: #6b4a33; text-align: center; }
+  .type-prompt[hidden] { display: none; }
+  .type-note[hidden] { display: none; }
+  .type-note { grid-column: 1 / -1; font-size: 0.85rem; color: #6b4a33; text-align: center; margin-top: -2px; }
+
+  /* Frame cards */
+  .frame-card {
+    grid-column: 1 / -1;
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    background: #fffaf3;
+    padding: 14px 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+  }
+  .frame-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .frame-head strong { color: var(--red); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .link-btn { background: none; border: 0; font: inherit; font-size: 0.82rem; color: #6b4a33; text-decoration: underline; cursor: pointer; }
+  .repairs { grid-column: 1 / -1; border: 0; }
+  .repairs > span { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+  .repairs .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+  .repairs .opts label { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; font-size: 0.86rem; }
+  .repairs input, .rush input { accent-color: var(--red); width: 15px; height: 15px; }
+  .rush { grid-column: 1 / -1; flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 400 !important; }
+  .add-frame {
+    grid-column: 1 / -1;
+    font: inherit; font-size: 0.9rem; font-weight: 500;
+    color: var(--red); background: #fff;
+    border: 1.5px dashed var(--red); border-radius: 10px;
+    padding: 10px; cursor: pointer;
+  }
+  .add-frame:hover { background: #fdeee4; }
+  .add-frame[hidden] { display: none; }
+  .pickup { margin-bottom: 28px; }
   .account-form .btn { display: block; margin: 4px auto 0; }
   .form-status { text-align: center; font-size: 0.92rem; margin-top: 14px; min-height: 1.4em; }
   .form-status.ok { color: #2E7D32; font-weight: 500; }
@@ -202,6 +268,8 @@
     .frame-inner { border-radius: 14px; }
     .services ul { columns: 1; }
     .account-form fieldset { grid-template-columns: 1fr; }
+    .frame-card { grid-template-columns: 1fr; }
+    .repairs .opts { grid-template-columns: 1fr 1fr; }
     header.wrap { padding: 40px 16px 36px; }
   }
 </style>
@@ -247,16 +315,72 @@
 
       <div class="strip">FREE PICKUP &amp; DELIVERY WITHIN SAN FRANCISCO</div>
 
+      <section class="accounts pickup" aria-labelledby="pickup">
+        <h2 id="pickup">Request a Pickup</h2>
+        <p>Wholesale and individual repairs within San Francisco.</p>
+        <p class="small">Free pickup &amp; delivery</p>
+
+        <form id="pickup-form" class="account-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
+
+          <fieldset>
+            <legend>Customer</legend>
+            <div class="choice" role="radiogroup" aria-label="Customer type">
+              <label><input type="radio" name="type" value="Wholesale" required> Wholesale account</label>
+              <label><input type="radio" name="type" value="Individual"> Individual</label>
+            </div>
+            <p class="type-note" data-note hidden></p>
+            <p class="type-prompt" data-prompt>Select one to continue.</p>
+            <div class="after-choice" data-after hidden>
+            <label class="full" data-wholesale>Business name
+              <input type="text" name="business" autocomplete="organization">
+            </label>
+            <label class="full">Contact name
+              <input type="text" name="contact" autocomplete="name" required>
+            </label>
+            <label data-individual>Phone
+              <input type="tel" name="phone" autocomplete="tel">
+            </label>
+            <label data-individual>Email
+              <input type="email" name="email" autocomplete="email">
+            </label>
+            </div>
+          </fieldset>
+
+          <div class="after-choice" data-after hidden>
+
+          <fieldset>
+            <legend>Pickup</legend>
+            <label class="full">Pickup address
+              <span class="addr">
+                <input type="text" name="address" autocomplete="street-address" placeholder="Street address, suite" required>
+                <span class="city">San Francisco, CA</span>
+              </span>
+            </label>
+            <label class="full"><span>Pickup notes <span class="hint">(optional)</span></span>
+              <textarea name="pickup_notes" rows="2" placeholder="Front desk, buzzer code, hours closed"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Frames</legend>
+            <div id="frames" style="display: contents"></div>
+            <button type="button" class="add-frame" id="add-frame">+ Add another frame</button>
+          </fieldset>
+
+          <button class="btn" type="submit">Request Pickup</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <section class="accounts" aria-labelledby="business">
-        <h2 id="business">Wholesale Accounts</h2>
+        <h2 id="business">Request a Wholesale Account</h2>
         <p>For optical shops and optometry offices.</p>
         <p class="small">Limited accounts available &bull; 20% off first two months</p>
 
         <form id="account-form" class="account-form" action="https://api.web3forms.com/submit" method="POST">
-          <!-- Web3Forms access key (safe to be public). Replace with the key emailed by web3forms.com -->
-          <input type="hidden" name="access_key" value="d47ee892-b966-4a86-82cc-3cff336007df">
           <input type="hidden" name="subject" value="New Wholesale Account Request">
-          <input type="hidden" name="from_name" value="Sunset Eyewear Repair Website">
           <!-- Spam trap: hidden from people, bots fill it in -->
           <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
 
@@ -265,17 +389,11 @@
             <label class="full">Business name
               <input type="text" name="Business Name" autocomplete="organization" required>
             </label>
-            <label class="full">Street address
-              <input type="text" name="Street Address" autocomplete="street-address" required>
-            </label>
-            <label class="full">City
-              <input type="text" name="City" autocomplete="address-level2" value="San Francisco" required>
-            </label>
-            <label class="half">State
-              <input type="text" name="State" autocomplete="address-level1" value="CA" maxlength="2" required>
-            </label>
-            <label class="half">ZIP
-              <input type="text" name="ZIP" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+            <label class="full">Address
+              <span class="addr">
+                <input type="text" name="Address" autocomplete="street-address" placeholder="Street address, suite" required>
+                <span class="city">San Francisco, CA</span>
+              </span>
             </label>
           </fieldset>
 
@@ -298,6 +416,45 @@
       </section>
     </main>
 
+    <template id="frame-template">
+      <div class="frame-card">
+        <div class="frame-head">
+          <strong>Frame <span data-num>1</span></strong>
+          <button type="button" class="link-btn" data-remove>Remove</button>
+        </div>
+        <label><span>Client reference <span class="hint" data-ref-hint></span></span>
+          <input type="text" data-field="ref" placeholder="Job #, order # or name">
+        </label>
+        <label>Frame brand, model, and color
+          <input type="text" data-field="frame" placeholder="e.g. Oliver Peoples O'Malley, black">
+        </label>
+        <div class="repairs">
+          <span>Repairs needed</span>
+          <div class="opts">
+            <label><input type="checkbox" value="Weld"> Weld</label>
+            <label><input type="checkbox" value="Acetate mend"> Acetate mend</label>
+            <label><input type="checkbox" value="Bridge mend"> Bridge mend</label>
+            <label><input type="checkbox" value="Hinge repair"> Hinge repair</label>
+            <label><input type="checkbox" value="Spring hinge repair"> Spring hinge</label>
+            <label><input type="checkbox" value="Rivet repair"> Rivet repair</label>
+            <label><input type="checkbox" value="Screw extraction"> Screw extraction</label>
+            <label><input type="checkbox" value="Screw lock"> Screw lock</label>
+            <label><input type="checkbox" value="Nosepad arm addition"> Nosepad arms</label>
+            <label><input type="checkbox" value="Spot polish"> Spot polish</label>
+            <label><input type="checkbox" value="Full polish"> Full polish</label>
+            <label><input type="checkbox" value="Matte finish"> Matte finish</label>
+            <label><input type="checkbox" value="Paint touch-up"> Paint touch-up</label>
+            <label><input type="checkbox" value="AR coating removal"> AR removal</label>
+            <label><input type="checkbox" value="Other / not sure"> Other / not sure</label>
+          </div>
+        </div>
+        <label class="full"><span>Details <span class="hint">(optional)</span></span>
+          <textarea data-field="notes" rows="2" placeholder="Where the break is, parts to keep, deadlines"></textarea>
+        </label>
+        <label class="rush"><input type="checkbox" data-field="rush"> Rush service (+$25)</label>
+      </div>
+    </template>
+
     <footer>
       <a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a>
       <p class="fine">Sunset Eyewear Repair &bull; San Francisco &bull; Opening 2027</p>
@@ -306,34 +463,158 @@
   </div>
 </div>
 <script>
-  // Sends the account request to Web3Forms, which emails it to the address tied to the access key.
-  const form = document.getElementById('account-form');
-  const statusEl = form.querySelector('.form-status');
-  const button = form.querySelector('button[type="submit"]');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  // Both forms send through Web3Forms, which emails each submission to the address tied to the access key.
+  const ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+
+  async function send(form, data) {
+    const statusEl = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     statusEl.className = 'form-status';
     statusEl.textContent = 'Sending…';
     try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        form.reset();
-        statusEl.className = 'form-status ok';
-        statusEl.textContent = 'Request received. Thank you.';
-      } else {
-        throw new Error(data.message || 'Request failed');
-      }
+      data.append('access_key', ACCESS_KEY);
+      data.append('from_name', 'Sunset Eyewear Repair Website');
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+      const out = await res.json();
+      if (!res.ok || !out.success) throw new Error(out.message || 'Request failed');
+      statusEl.className = 'form-status ok';
+      return true;
     } catch (err) {
       statusEl.className = 'form-status err';
       statusEl.textContent = 'Request not sent. Please email info@sunseteyewearrepair.com.';
+      return false;
     } finally {
       button.disabled = false;
+    }
+  }
+
+  /* ---------- Wholesale account request ---------- */
+  const accountForm = document.getElementById('account-form');
+  accountForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(accountForm);
+    data.set('Address', `${data.get('Address')}, San Francisco, CA`);
+    if (await send(accountForm, data)) {
+      accountForm.reset();
+      accountForm.querySelector('.form-status').textContent = 'Request received. Thank you.';
+    }
+  });
+
+  /* ---------- Pickup request ---------- */
+  const MAX_FRAMES = 10;
+  const pickup = document.getElementById('pickup-form');
+  const framesEl = document.getElementById('frames');
+  const tpl = document.getElementById('frame-template');
+  const addBtn = document.getElementById('add-frame');
+  const note = pickup.querySelector('[data-note]');
+  const bizLabel = pickup.querySelector('[data-wholesale]');
+
+  const chosen = () => pickup.querySelector('input[name="type"]:checked');
+  const isWholesale = () => chosen() && chosen().value === 'Wholesale';
+
+  function renumber() {
+    const cards = framesEl.querySelectorAll('.frame-card');
+    cards.forEach((c, i) => {
+      c.querySelector('[data-num]').textContent = i + 1;
+      c.querySelector('[data-remove]').hidden = cards.length === 1;
+    });
+    addBtn.hidden = cards.length >= MAX_FRAMES;
+  }
+
+  function applyType() {
+    const picked = !!chosen();
+    pickup.querySelectorAll('[data-after]').forEach(el => el.hidden = !picked);
+    pickup.querySelector('[data-prompt]').hidden = picked;
+    const w = isWholesale();
+    bizLabel.hidden = !w;
+    bizLabel.querySelector('input').required = picked && w;
+    pickup.querySelectorAll('[data-individual]').forEach(el => {
+      el.hidden = w;
+      const input = el.querySelector('input');
+      if (input) input.required = picked && !w;
+    });
+    note.hidden = w || !picked;
+    note.textContent = w ? '' : 'Repair quote provided upon evaluation.';
+    framesEl.querySelectorAll('.frame-card').forEach(c => {
+      const ref = c.querySelector('[data-field="ref"]');
+      ref.required = w;
+      c.querySelector('[data-ref-hint]').textContent = w ? '' : '(optional)';
+    });
+  }
+
+  function addFrame() {
+    const card = tpl.content.firstElementChild.cloneNode(true);
+    card.querySelector('[data-remove]').addEventListener('click', () => { card.remove(); renumber(); });
+    framesEl.appendChild(card);
+    renumber();
+    applyType();
+  }
+
+  addBtn.addEventListener('click', () => {
+    addFrame();
+    framesEl.lastElementChild.querySelector('input').focus();
+  });
+  // Clicking the selected option again clears the choice
+  let lastType = null;
+  pickup.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('click', () => {
+    if (lastType === r.value) { r.checked = false; lastType = null; }
+    else lastType = r.value;
+    applyType();
+  }));
+  addFrame();
+
+  pickup.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = pickup.querySelector('.form-status');
+
+    // Every frame needs at least one repair selected
+    const cards = [...framesEl.querySelectorAll('.frame-card')];
+    const missing = cards.findIndex(c => !c.querySelector('.repairs input:checked'));
+    if (!pickup.checkValidity()) { pickup.reportValidity(); return; }
+    if (missing !== -1) {
+      statusEl.className = 'form-status err';
+      statusEl.textContent = `Select at least one repair for Frame ${missing + 1}.`;
+      cards[missing].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const f = new FormData(pickup);
+    const w = isWholesale();
+    const who = w ? f.get('business') : f.get('contact');
+    const data = new FormData();
+    data.append('subject', `Pickup Request: ${who} (${cards.length} frame${cards.length > 1 ? 's' : ''})`);
+    if (f.get('botcheck')) data.append('botcheck', 'on');
+    data.append('Customer Type', w ? 'Wholesale' : 'Individual');
+    if (w) data.append('Business Name', f.get('business'));
+    data.append('Contact Name', f.get('contact'));
+    if (!w) {
+      data.append('Phone', f.get('phone'));
+      data.append('email', f.get('email'));
+    }
+    data.append('Pickup Address', `${f.get('address')}, San Francisco, CA`);
+    if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
+    data.append('Number of Frames', cards.length);
+
+    cards.forEach((c, i) => {
+      const n = i + 1;
+      const val = k => c.querySelector(`[data-field="${k}"]`).value.trim();
+      const repairs = [...c.querySelectorAll('.repairs input:checked')].map(x => x.value).join(', ');
+      data.append(`Frame ${n}: Client Reference`, val('ref') || '—');
+      data.append(`Frame ${n}: Brand, Model & Color`, val('frame') || '—');
+      data.append(`Frame ${n}: Repairs`, repairs);
+      if (val('notes')) data.append(`Frame ${n}: Details`, val('notes'));
+      data.append(`Frame ${n}: Rush`, c.querySelector('[data-field="rush"]').checked ? 'Yes' : 'No');
+    });
+
+    if (await send(pickup, data)) {
+      pickup.reset();
+      framesEl.innerHTML = '';
+      addFrame();
+      lastType = null;
+      applyType();
+      statusEl.textContent = 'Pickup request received. A confirmation follows by email or phone.';
     }
   });
 </script>
