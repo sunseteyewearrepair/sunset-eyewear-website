@@ -273,7 +273,17 @@
     header.wrap { padding: 40px 16px 36px; }
   }
   .banner .hours { display: block; font-size: 1rem; font-weight: 500; margin: 4px 0 2px; opacity: 1; }
-  .cta { text-align: center; margin: -12px 0 36px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .cta { margin: -12px auto 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 360px; }
+  .cta .btn.big { width: 100%; text-align: center; font-size: 1.15rem; padding: 17px 24px; border: 0; font-family: inherit; cursor: pointer; }
+  .gate { width: 100%; background: var(--cream); border-radius: 14px; padding: 14px 16px 12px; }
+  .gate[hidden] { display: none; }
+  .gate label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+  .gate-row { display: flex; flex-direction: column; gap: 10px; }
+  .gate-row input { width: 100%; font: inherit; font-size: 0.95rem; padding: 10px 12px; border: 1.5px solid var(--rule); border-radius: 10px; background: #fff; }
+  .gate-row input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
+  .cta .gate-row .btn { width: 100%; font-size: 1.05rem !important; padding: 13px 18px; border: 0; font: inherit; font-weight: 500; cursor: pointer; background: var(--red); color: #fff; box-shadow: none; }
+  .cta .gate-row .btn:hover, .cta .gate-row .btn:focus { background: var(--ink); color: #fff; }
+  .gate-msg { font-size: 0.85rem; color: var(--red); min-height: 1.2em; margin-top: 6px; text-align: center; }
   .cta .btn { background: var(--cream); color: var(--red); font-weight: 700; padding: 13px 32px; box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
   .cta .btn:hover, .cta .btn:focus { background: #fff; color: var(--ink); }
   .home-link { color: #fff; text-decoration: none; }
@@ -302,8 +312,16 @@
       </div>
 
       <div class="cta">
-        <a class="btn" href="/pickup">Wholesale Pickup</a>
-        <a class="btn" href="/mail-in">Mail-In Repair</a>
+        <a class="btn big" href="/mail-in">Mail-In Repair</a>
+        <button class="btn big" type="button" id="wholesale-toggle" aria-expanded="false" aria-controls="wholesale-gate">Wholesale Pickup</button>
+        <form class="gate" id="wholesale-gate" hidden>
+          <label for="gate-name">Wholesale account name</label>
+          <div class="gate-row">
+            <input type="text" id="gate-name" autocomplete="organization" required>
+            <button class="btn" type="submit">Continue</button>
+          </div>
+          <p class="gate-msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
       <section aria-labelledby="services">
@@ -417,6 +435,62 @@
     }
   });
 
+
+  /* ---------- Wholesale account check ---------- */
+  // Reads the published Google Sheet: column A = account name, columns B, C, D... = other spellings.
+  const ACCOUNTS_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQfoKyZGgRD5ioWgDmy_ws5YoyHDchTCyX4W2SPIspBkwPeFrOaXapIgKMl12mQ-zyYvE9AX5_IkDUK/pub?gid=0PASTE_PUBLISHED_SHEET_CSV_LINK_HEREsingle=truePASTE_PUBLISHED_SHEET_CSV_LINK_HEREoutput=csv';
+  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charAt(i);
+      if (q) {
+        if (ch === '"' && text.charAt(i + 1) === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    row.push(cell); rows.push(row);
+    return rows;
+  }
+  async function findAccount(typed) {
+    const res = await fetch(ACCOUNTS_SHEET_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('list unavailable');
+    const want = norm(typed);
+    if (!want) return null;
+    for (const cells of parseCSV(await res.text())) {
+      const names = cells.map(c => c.trim()).filter(Boolean);
+      if (!names.length || norm(names[0]) === 'accountname') continue;
+      if (names.some(n => norm(n) === want)) return names[0];
+    }
+    return null;
+  }
+  function rememberAccount(name) { try { sessionStorage.setItem('sunsetAccount', name); } catch (e) {} }
+  function recalledAccount() { try { return sessionStorage.getItem('sunsetAccount'); } catch (e) { return null; } }
+
+  const toggle = document.getElementById('wholesale-toggle');
+  const gate = document.getElementById('wholesale-gate');
+  const gateMsg = gate.querySelector('.gate-msg');
+  toggle.addEventListener('click', () => {
+    gate.hidden = !gate.hidden;
+    toggle.setAttribute('aria-expanded', String(!gate.hidden));
+    if (!gate.hidden) document.getElementById('gate-name').focus();
+  });
+  gate.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    gateMsg.textContent = 'Checking…';
+    try {
+      const account = await findAccount(document.getElementById('gate-name').value);
+      if (!account) { gateMsg.textContent = 'Account not found. Contact info@sunseteyewearrepair.com.'; return; }
+      rememberAccount(account);
+      window.location.href = '/pickup';
+    } catch (err) {
+      gateMsg.textContent = 'Unable to check right now. Please email info@sunseteyewearrepair.com.';
+    }
+  });
 </script>
 </body>
 </html>
