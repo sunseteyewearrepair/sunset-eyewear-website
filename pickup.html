@@ -520,7 +520,7 @@
 
   /* ---------- Wholesale account check ---------- */
   // Reads the published Google Sheet: column A = account name, columns B, C, D... = other spellings.
-  const ACCOUNTS_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQfoKyZGgRD5ioWgDmy_ws5YoyHDchTCyX4W2SPIspBkwPeFrOaXapIgKMl12mQ-zyYvE9AX5_IkDUK/pub?gid=0PASTE_PUBLISHED_SHEET_CSV_LINK_HEREsingle=truePASTE_PUBLISHED_SHEET_CSV_LINK_HEREoutput=csv';
+  const ACCOUNTS_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQfoKyZGgRD5ioWgDmy_ws5YoyHDchTCyX4W2SPIspBkwPeFrOaXapIgKMl12mQ-zyYvE9AX5_IkDUK/pub?gid=0&single=true&output=csv';
   const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
   function parseCSV(text) {
     const rows = []; let row = [], cell = '', q = false;
