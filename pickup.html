@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Request a Pickup — Sunset Eyewear Repair</title>
+<title>Wholesale Pickup — Sunset Eyewear Repair</title>
 <link rel="canonical" href="https://sunseteyewearrepair.com/pickup">
-<meta name="description" content="Request a free eyeglass repair pickup in San Francisco. Sunset Eyewear Repair: precision eyeglass frame repair in San Francisco. Opening January 5, 2027. Open Tuesday and Friday, 11 AM to 5 PM. Free pickup and delivery within San Francisco.">
+<meta name="description" content="Request a free pickup for wholesale eyeglass repair accounts in San Francisco. Sunset Eyewear Repair.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -232,6 +232,7 @@
   .repairs > span { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
   .repairs .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
   .repairs .opts label { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; font-size: 0.86rem; }
+  .repairs .opts .wide { grid-column: span 2; }
   .repairs input, .rush input { accent-color: var(--red); width: 15px; height: 15px; }
   .rush { grid-column: 1 / -1; flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 400 !important; }
   .add-frame {
@@ -269,7 +270,8 @@
     .services ul { columns: 1; }
     .account-form fieldset { grid-template-columns: 1fr; }
     .frame-card { grid-template-columns: 1fr; }
-    .repairs .opts { grid-template-columns: 1fr 1fr; }
+    .repairs .opts { grid-template-columns: 1fr; }
+    .repairs .opts .wide { grid-column: auto; }
     header.wrap { padding: 40px 16px 36px; }
   }
   .banner .hours { display: block; font-size: 1rem; font-weight: 500; margin: 4px 0 2px; opacity: 1; }
@@ -298,37 +300,22 @@
       <a class="back" href="/">&larr; Back to home</a>
 
       <section class="accounts pickup" aria-labelledby="pickup">
-        <h2 id="pickup">Request a Pickup</h2>
-        <p>Wholesale and individual repairs within San Francisco.</p>
+        <h2 id="pickup">Wholesale Pickup</h2>
+        <p>For wholesale accounts within San Francisco.</p>
         <p class="small">Free pickup &amp; delivery</p>
 
-        <form id="pickup-form" class="account-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <form id="repair-form" class="account-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
 
           <fieldset>
-            <legend>Customer</legend>
-            <div class="choice" role="radiogroup" aria-label="Customer type">
-              <label><input type="radio" name="type" value="Individual" checked> Individual</label>
-              <label><input type="radio" name="type" value="Wholesale"> Wholesale account</label>
-            </div>
-            <p class="type-note" data-note hidden></p>
-            <div class="after-choice" data-after>
-            <label class="full" data-wholesale>Business name
-              <input type="text" name="business" autocomplete="organization">
+            <legend>Account</legend>
+            <label class="full">Business name
+              <input type="text" name="business" autocomplete="organization" required>
             </label>
             <label class="full">Contact name
               <input type="text" name="contact" autocomplete="name" required>
             </label>
-            <label data-individual>Phone
-              <input type="tel" name="phone" autocomplete="tel">
-            </label>
-            <label data-individual>Email
-              <input type="email" name="email" autocomplete="email">
-            </label>
-            </div>
           </fieldset>
-
-          <div class="after-choice" data-after>
 
           <fieldset>
             <legend>Pickup</legend>
@@ -350,7 +337,6 @@
           </fieldset>
 
           <button class="btn" type="submit">Request Pickup</button>
-          </div>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -362,14 +348,14 @@
           <strong>Frame <span data-num>1</span></strong>
           <button type="button" class="link-btn" data-remove>Remove</button>
         </div>
-        <label><span>Client reference <span class="hint" data-ref-hint></span></span>
-          <input type="text" data-field="ref">
+        <label><span>Client reference</span>
+          <input type="text" data-field="ref" required>
         </label>
         <label>Frame brand, model, and color
           <input type="text" data-field="frame">
         </label>
         <div class="repairs">
-          <span>Repairs needed</span>
+          <span>Requested repair</span>
           <div class="opts">
             <label><input type="checkbox" value="Weld"> Weld</label>
             <label><input type="checkbox" value="Acetate mend"> Acetate mend</label>
@@ -379,12 +365,12 @@
             <label><input type="checkbox" value="Rivet repair"> Rivet repair</label>
             <label><input type="checkbox" value="Screw extraction"> Screw extraction</label>
             <label><input type="checkbox" value="Screw lock"> Screw lock</label>
-            <label><input type="checkbox" value="Nosepad arm addition"> Nosepad arms</label>
+            <label><input type="checkbox" value="Add nosepads"> Add nosepads</label>
             <label><input type="checkbox" value="Spot polish"> Spot polish</label>
             <label><input type="checkbox" value="Full polish"> Full polish</label>
             <label><input type="checkbox" value="Matte finish"> Matte finish</label>
             <label><input type="checkbox" value="Paint touch-up"> Paint touch-up</label>
-            <label><input type="checkbox" value="AR coating removal"> AR removal</label>
+            <label class="wide"><input type="checkbox" value="Anti-reflective coating removal"> Anti-reflective coating removal</label>
             <label><input type="checkbox" value="Other / not sure"> Other / not sure</label>
           </div>
         </div>
@@ -430,17 +416,12 @@
     }
   }
 
-  /* ---------- Pickup request ---------- */
+  /* ---------- Wholesale pickup request ---------- */
   const MAX_FRAMES = 10;
-  const pickup = document.getElementById('pickup-form');
+  const form = document.getElementById('repair-form');
   const framesEl = document.getElementById('frames');
   const tpl = document.getElementById('frame-template');
   const addBtn = document.getElementById('add-frame');
-  const note = pickup.querySelector('[data-note]');
-  const bizLabel = pickup.querySelector('[data-wholesale]');
-
-  const chosen = () => pickup.querySelector('input[name="type"]:checked');
-  const isWholesale = () => chosen() && chosen().value === 'Wholesale';
 
   function renumber() {
     const cards = framesEl.querySelectorAll('.frame-card');
@@ -451,90 +432,69 @@
     addBtn.hidden = cards.length >= MAX_FRAMES;
   }
 
-  function applyType() {
-    const picked = !!chosen();
-    const w = isWholesale();
-    bizLabel.hidden = !w;
-    bizLabel.querySelector('input').required = picked && w;
-    pickup.querySelectorAll('[data-individual]').forEach(el => {
-      el.hidden = w;
-      const input = el.querySelector('input');
-      if (input) input.required = picked && !w;
-    });
-    note.hidden = w || !picked;
-    note.textContent = w ? '' : 'Repair quote provided upon evaluation.';
-    framesEl.querySelectorAll('.frame-card').forEach(c => {
-      const ref = c.querySelector('[data-field="ref"]');
-      ref.required = w;
-      c.querySelector('[data-ref-hint]').textContent = w ? '' : '(optional)';
-    });
-  }
-
   function addFrame() {
     const card = tpl.content.firstElementChild.cloneNode(true);
     card.querySelector('[data-remove]').addEventListener('click', () => { card.remove(); renumber(); });
     framesEl.appendChild(card);
     renumber();
-    applyType();
   }
 
   addBtn.addEventListener('click', () => {
     addFrame();
     framesEl.lastElementChild.querySelector('input').focus();
   });
-  pickup.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', applyType));
   addFrame();
 
-  pickup.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const statusEl = pickup.querySelector('.form-status');
-
-    // Every frame needs at least one repair selected
+  // Checks the form; returns the frame cards, or null if something is missing
+  function checkForm() {
+    const statusEl = form.querySelector('.form-status');
     const cards = [...framesEl.querySelectorAll('.frame-card')];
+    if (!form.checkValidity()) { form.reportValidity(); return null; }
     const missing = cards.findIndex(c => !c.querySelector('.repairs input:checked'));
-    if (!pickup.checkValidity()) { pickup.reportValidity(); return; }
     if (missing !== -1) {
       statusEl.className = 'form-status err';
       statusEl.textContent = `Select at least one repair for Frame ${missing + 1}.`;
       cards[missing].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+      return null;
     }
+    return cards;
+  }
 
-    const f = new FormData(pickup);
-    const w = isWholesale();
-    const who = w ? f.get('business') : f.get('contact');
-    const data = new FormData();
-    data.append('subject', `Pickup Request: ${who} (${cards.length} frame${cards.length > 1 ? 's' : ''})`);
-    if (f.get('botcheck')) data.append('botcheck', 'on');
-    data.append('Customer Type', w ? 'Wholesale' : 'Individual');
-    if (w) data.append('Business Name', f.get('business'));
-    data.append('Contact Name', f.get('contact'));
-    if (!w) {
-      data.append('Phone', f.get('phone'));
-      data.append('email', f.get('email'));
-    }
-    data.append('Pickup Address', `${f.get('address')}, San Francisco, CA`);
-    if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
+  function appendFrames(data, cards, withRef) {
     data.append('Number of Frames', cards.length);
-
     cards.forEach((c, i) => {
       const n = i + 1;
-      const val = k => c.querySelector(`[data-field="${k}"]`).value.trim();
+      const val = k => { const el = c.querySelector(`[data-field="${k}"]`); return el ? el.value.trim() : ''; };
       const repairs = [...c.querySelectorAll('.repairs input:checked')].map(x => x.value).join(', ');
-      data.append(`Frame ${n}: Client Reference`, val('ref') || '—');
+      if (withRef) data.append(`Frame ${n}: Client Reference`, val('ref'));
       data.append(`Frame ${n}: Brand, Model & Color`, val('frame') || '—');
-      data.append(`Frame ${n}: Repairs`, repairs);
+      data.append(`Frame ${n}: Requested Repair`, repairs);
       if (val('notes')) data.append(`Frame ${n}: Details`, val('notes'));
       data.append(`Frame ${n}: Rush`, c.querySelector('[data-field="rush"]').checked ? 'Yes' : 'No');
     });
+  }
 
-    if (await send(pickup, data)) {
-      pickup.reset();
-      framesEl.innerHTML = '';
-      addFrame();
-      applyType();
-      statusEl.textContent = 'Pickup request received. A confirmation follows by email or phone.';
-    }
+  function resetForm(message) {
+    form.reset();
+    framesEl.innerHTML = '';
+    addFrame();
+    form.querySelector('.form-status').textContent = message;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cards = checkForm();
+    if (!cards) return;
+    const f = new FormData(form);
+    const data = new FormData();
+    data.append('subject', `Wholesale Pickup: ${f.get('business')} (${cards.length} frame${cards.length > 1 ? 's' : ''})`);
+    if (f.get('botcheck')) data.append('botcheck', 'on');
+    data.append('Business Name', f.get('business'));
+    data.append('Contact Name', f.get('contact'));
+    data.append('Pickup Address', `${f.get('address')}, San Francisco, CA`);
+    if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
+    appendFrames(data, cards, true);
+    if (await send(form, data)) resetForm('Pickup request received. Thank you.');
   });
 </script>
 </body>
