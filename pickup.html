@@ -308,12 +308,11 @@
           <fieldset>
             <legend>Customer</legend>
             <div class="choice" role="radiogroup" aria-label="Customer type">
-              <label><input type="radio" name="type" value="Wholesale" required> Wholesale account</label>
-              <label><input type="radio" name="type" value="Individual"> Individual</label>
+              <label><input type="radio" name="type" value="Individual" checked> Individual</label>
+              <label><input type="radio" name="type" value="Wholesale"> Wholesale account</label>
             </div>
             <p class="type-note" data-note hidden></p>
-            <p class="type-prompt" data-prompt>Select one to continue.</p>
-            <div class="after-choice" data-after hidden>
+            <div class="after-choice" data-after>
             <label class="full" data-wholesale>Business name
               <input type="text" name="business" autocomplete="organization">
             </label>
@@ -329,7 +328,7 @@
             </div>
           </fieldset>
 
-          <div class="after-choice" data-after hidden>
+          <div class="after-choice" data-after>
 
           <fieldset>
             <legend>Pickup</legend>
@@ -454,8 +453,6 @@
 
   function applyType() {
     const picked = !!chosen();
-    pickup.querySelectorAll('[data-after]').forEach(el => el.hidden = !picked);
-    pickup.querySelector('[data-prompt]').hidden = picked;
     const w = isWholesale();
     bizLabel.hidden = !w;
     bizLabel.querySelector('input').required = picked && w;
@@ -485,13 +482,7 @@
     addFrame();
     framesEl.lastElementChild.querySelector('input').focus();
   });
-  // Clicking the selected option again clears the choice
-  let lastType = null;
-  pickup.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('click', () => {
-    if (lastType === r.value) { r.checked = false; lastType = null; }
-    else lastType = r.value;
-    applyType();
-  }));
+  pickup.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', applyType));
   addFrame();
 
   pickup.addEventListener('submit', async (e) => {
@@ -541,7 +532,6 @@
       pickup.reset();
       framesEl.innerHTML = '';
       addFrame();
-      lastType = null;
       applyType();
       statusEl.textContent = 'Pickup request received. A confirmation follows by email or phone.';
     }
