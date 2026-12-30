@@ -362,12 +362,6 @@
 
           <fieldset>
             <legend>Pickup</legend>
-            <label class="full">Pickup address
-              <span class="addr">
-                <input type="text" name="address" autocomplete="street-address" required>
-                <span class="city">San Francisco, CA</span>
-              </span>
-            </label>
             <label class="full"><span>Pickup notes <span class="hint">(optional)</span></span>
               <textarea name="pickup_notes" rows="2"></textarea>
             </label>
@@ -584,7 +578,6 @@
     if (f.get('botcheck')) data.append('botcheck', 'on');
     data.append('Business Name', f.get('business'));
     data.append('Contact Name', f.get('contact'));
-    data.append('Pickup Address', `${f.get('address')}, San Francisco, CA`);
     if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
     appendFrames(data, cards, true);
     if (await send(form, data)) {
