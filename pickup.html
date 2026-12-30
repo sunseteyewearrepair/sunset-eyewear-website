@@ -288,6 +288,9 @@
   .repairs .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
   .repairs .opts label { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; font-size: 0.86rem; }
   .repairs .opts .wide { grid-column: span 2; }
+  .repairs.simple .opts { grid-template-columns: 1fr 1fr; }
+  .accounts p.info-note { max-width: none; margin: 0; }
+  .repairs.material .opts { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 22px; }
   .repairs input, .tick input { accent-color: var(--red); width: 15px; height: 15px; flex: none; }
   .tick { grid-column: 1 / -1; flex-direction: row !important; align-items: flex-start; gap: 8px !important; font-weight: 400 !important; }
   .tick input { margin-top: 4px; }
@@ -310,6 +313,7 @@
     .repairs .opts { grid-template-columns: 1fr; }
     .repairs .opts .wide { grid-column: auto; }
     .choice { grid-template-columns: 1fr; }
+    .repairs.simple .opts, .repairs.material .opts { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -391,7 +395,7 @@
         <label class="frame-field">Frame brand, model, and color
           <input type="text" data-field="frame">
         </label>
-        <div class="repairs">
+        <div class="repairs" data-needed>
           <span>Requested repair</span>
           <div class="opts">
             <label><input type="checkbox" value="Weld"> Weld</label>
@@ -422,7 +426,7 @@
     <footer>
       <a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a>
       <p class="fine">Sunset Eyewear Repair &bull; San Francisco, CA &bull; Serving the Bay Area &amp; mail-in nationwide</p>
-      <p class="fine">Eyeglass &amp; sunglass frame repair &bull; Tuesday &amp; Friday &bull; 11 AM &ndash; 5 PM</p>
+      <p class="fine">Eyeglass &amp; sunglass frame repair</p>
     </footer>
 
   </div>
@@ -471,8 +475,11 @@
     });
     addBtn.hidden = cards.length >= MAX_FRAMES;
   }
+  let cardSeq = 0;
   function addFrame() {
     const card = tpl.content.firstElementChild.cloneNode(true);
+    cardSeq++;
+    card.querySelectorAll('[data-material]').forEach(r => { r.name = 'material-' + cardSeq; });
     card.querySelector('[data-remove]').addEventListener('click', () => { card.remove(); renumber(); });
     framesEl.appendChild(card);
     renumber();
@@ -485,7 +492,7 @@
     const statusEl = form.querySelector('.form-status');
     const cards = [...framesEl.querySelectorAll('.frame-card')];
     if (!form.checkValidity()) { form.reportValidity(); return null; }
-    const missing = cards.findIndex(c => !c.querySelector('.repairs input:checked'));
+    const missing = cards.findIndex(c => !c.querySelector('[data-needed] input:checked'));
     if (missing !== -1) {
       statusEl.className = 'form-status err';
       statusEl.textContent = `Select at least one repair for Frame ${missing + 1}.`;
@@ -499,9 +506,11 @@
     cards.forEach((c, i) => {
       const n = i + 1;
       const val = k => { const el = c.querySelector(`[data-field="${k}"]`); return el ? el.value.trim() : ''; };
-      const repairs = [...c.querySelectorAll('.repairs input:checked')].map(x => x.value).join(', ');
+      const repairs = [...c.querySelectorAll('[data-needed] input:checked')].map(x => x.value).join(', ');
+      const mat = c.querySelector('[data-material]:checked');
       if (withRef) data.append(`Frame ${n}: Client Reference`, val('ref'));
       data.append(`Frame ${n}: Brand, Model & Color`, val('frame') || '—');
+      if (mat) data.append(`Frame ${n}: Material`, mat.value);
       data.append(`Frame ${n}: Requested Repair`, repairs);
       if (val('notes')) data.append(`Frame ${n}: Details`, val('notes'));
       data.append(`Frame ${n}: Rush`, c.querySelector('[data-field="rush"]').checked ? 'Yes' : 'No');

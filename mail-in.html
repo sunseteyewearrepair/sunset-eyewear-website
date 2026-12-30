@@ -473,6 +473,9 @@
   .repairs .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
   .repairs .opts label { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; font-size: 0.86rem; }
   .repairs .opts .wide { grid-column: span 2; }
+  .repairs.simple .opts { grid-template-columns: 1fr 1fr; }
+  .accounts p.info-note { max-width: none; margin: 0; }
+  .repairs.material .opts { grid-template-columns: repeat(4, auto); justify-content: start; column-gap: 22px; }
   .repairs input, .tick input { accent-color: var(--red); width: 15px; height: 15px; flex: none; }
   .tick { grid-column: 1 / -1; flex-direction: row !important; align-items: flex-start; gap: 8px !important; font-weight: 400 !important; }
   .tick input { margin-top: 4px; }
@@ -495,6 +498,7 @@
     .repairs .opts { grid-template-columns: 1fr; }
     .repairs .opts .wide { grid-column: auto; }
     .choice { grid-template-columns: 1fr; }
+    .repairs.simple .opts, .repairs.material .opts { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -523,8 +527,8 @@
           <li>Submit the form below.</li>
           <li>Receive a quote by email.</li>
           <li>Reply to confirm the price and the exact repairs.</li>
-          <li>Mail or drop off the glasses at the address sent with the confirmed quote.</li>
-          <li>Repaired glasses are shipped back or ready for pickup.</li>
+          <li>Mail the glasses, or drop them off at Postal People, a local post office, using the address sent with the confirmed quote.</li>
+          <li>Repaired glasses are shipped back.</li>
         </ol>
 
         <form id="repair-form" class="account-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -549,7 +553,7 @@
               <label><input type="radio" name="method" value="Mail-in" checked> Mail-in</label>
               <label><input type="radio" name="method" value="Drop-off"> Drop-off in person</label>
             </div>
-            <p class="info-note" data-dropoff hidden><strong>Drop-off and pickup in San Francisco:</strong> Tuesday &amp; Friday &bull; 11 AM &ndash; 5 PM. The address is sent with the confirmed quote.</p>
+            <p class="info-note" data-dropoff hidden><strong>Drop-off in San Francisco</strong> is at Postal People, a local post office, during its opening hours. The address is sent with the confirmed quote.</p>
             <label class="full" data-mail>Return street address
               <input type="text" name="street" autocomplete="street-address">
             </label>
@@ -585,23 +589,26 @@
         <label class="frame-field">Frame brand, model, and color
           <input type="text" data-field="frame">
         </label>
-        <div class="repairs">
-          <span>Requested repair</span>
+        <div class="repairs material">
+          <span>Frame material</span>
           <div class="opts">
-            <label><input type="checkbox" value="Weld"> Weld</label>
-            <label><input type="checkbox" value="Acetate mend"> Acetate mend</label>
-            <label><input type="checkbox" value="Bridge mend"> Bridge mend</label>
-            <label><input type="checkbox" value="Hinge repair"> Hinge repair</label>
-            <label><input type="checkbox" value="Spring hinge repair"> Spring hinge</label>
-            <label><input type="checkbox" value="Rivet repair"> Rivet repair</label>
-            <label><input type="checkbox" value="Screw extraction"> Screw extraction</label>
-            <label><input type="checkbox" value="Screw lock"> Screw lock</label>
-            <label><input type="checkbox" value="Add nosepads"> Add nosepads</label>
-            <label><input type="checkbox" value="Spot polish"> Spot polish</label>
-            <label><input type="checkbox" value="Full polish"> Full polish</label>
-            <label><input type="checkbox" value="Matte finish"> Matte finish</label>
-            <label><input type="checkbox" value="Paint touch-up"> Paint touch-up</label>
-            <label class="wide"><input type="checkbox" value="Anti-reflective coating removal"> Anti-reflective coating removal</label>
+            <label><input type="radio" data-material value="Metal" required> Metal</label>
+            <label><input type="radio" data-material value="Plastic"> Plastic</label>
+            <label><input type="radio" data-material value="Wood"> Wood</label>
+            <label><input type="radio" data-material value="Other / not sure"> Other / not sure</label>
+          </div>
+        </div>
+        <div class="repairs simple" data-needed>
+          <span>What needs repair?</span>
+          <div class="opts">
+            <label><input type="checkbox" value="Bridge"> Bridge</label>
+            <label><input type="checkbox" value="Temple (arm)"> Temple (arm)</label>
+            <label><input type="checkbox" value="Hinge or screws"> Hinge or screws</label>
+            <label><input type="checkbox" value="Broken rim around the lens"> Broken rim around the lens</label>
+            <label><input type="checkbox" value="Nosepads"> Nosepads</label>
+            <label><input type="checkbox" value="Scratches or worn finish"> Scratches or worn finish</label>
+            <label><input type="checkbox" value="Chipped paint"> Chipped paint</label>
+            <label><input type="checkbox" value="Lens coating removal"> Lens coating removal</label>
             <label><input type="checkbox" value="Other / not sure"> Other / not sure</label>
           </div>
         </div>
@@ -616,7 +623,7 @@
     <footer>
       <a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a>
       <p class="fine">Sunset Eyewear Repair &bull; San Francisco, CA &bull; Serving the Bay Area &amp; mail-in nationwide</p>
-      <p class="fine">Eyeglass &amp; sunglass frame repair &bull; Tuesday &amp; Friday &bull; 11 AM &ndash; 5 PM</p>
+      <p class="fine">Eyeglass &amp; sunglass frame repair</p>
     </footer>
 
   </div>
@@ -665,8 +672,11 @@
     });
     addBtn.hidden = cards.length >= MAX_FRAMES;
   }
+  let cardSeq = 0;
   function addFrame() {
     const card = tpl.content.firstElementChild.cloneNode(true);
+    cardSeq++;
+    card.querySelectorAll('[data-material]').forEach(r => { r.name = 'material-' + cardSeq; });
     card.querySelector('[data-remove]').addEventListener('click', () => { card.remove(); renumber(); });
     framesEl.appendChild(card);
     renumber();
@@ -679,7 +689,7 @@
     const statusEl = form.querySelector('.form-status');
     const cards = [...framesEl.querySelectorAll('.frame-card')];
     if (!form.checkValidity()) { form.reportValidity(); return null; }
-    const missing = cards.findIndex(c => !c.querySelector('.repairs input:checked'));
+    const missing = cards.findIndex(c => !c.querySelector('[data-needed] input:checked'));
     if (missing !== -1) {
       statusEl.className = 'form-status err';
       statusEl.textContent = `Select at least one repair for Frame ${missing + 1}.`;
@@ -693,9 +703,11 @@
     cards.forEach((c, i) => {
       const n = i + 1;
       const val = k => { const el = c.querySelector(`[data-field="${k}"]`); return el ? el.value.trim() : ''; };
-      const repairs = [...c.querySelectorAll('.repairs input:checked')].map(x => x.value).join(', ');
+      const repairs = [...c.querySelectorAll('[data-needed] input:checked')].map(x => x.value).join(', ');
+      const mat = c.querySelector('[data-material]:checked');
       if (withRef) data.append(`Frame ${n}: Client Reference`, val('ref'));
       data.append(`Frame ${n}: Brand, Model & Color`, val('frame') || '—');
+      if (mat) data.append(`Frame ${n}: Material`, mat.value);
       data.append(`Frame ${n}: Requested Repair`, repairs);
       if (val('notes')) data.append(`Frame ${n}: Details`, val('notes'));
       data.append(`Frame ${n}: Rush`, c.querySelector('[data-field="rush"]').checked ? 'Yes' : 'No');
@@ -705,7 +717,8 @@
   const isMail = () => form.querySelector('input[name="method"]:checked').value === 'Mail-in';
   function applyMethod() {
     const m = isMail();
-    form.querySelectorAll('[data-mail]').forEach(el => { el.hidden = !m; el.querySelector('input').required = m; });
+    // Repaired glasses are shipped back either way, so the return address is always needed
+    form.querySelectorAll('[data-mail]').forEach(el => { el.hidden = false; el.querySelector('input').required = true; });
     form.querySelector('[data-dropoff]').hidden = m;
   }
   form.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener('change', applyMethod));
@@ -724,7 +737,7 @@
     data.append('Name', f.get('contact'));
     data.append('Phone', f.get('phone'));
     data.append('email', f.get('email'));
-    if (m) data.append('Return Address', `${f.get('street')}, ${f.get('city')}, ${f.get('state').toUpperCase()} ${f.get('zip')}`);
+    data.append('Return Address', `${f.get('street')}, ${f.get('city')}, ${f.get('state').toUpperCase()} ${f.get('zip')}`);
     appendFrames(data, cards, false);
     data.append('Confirmation', 'Customer agreed to confirm the quote before sending or dropping off glasses');
     if (await send(form, data)) {
