@@ -361,13 +361,6 @@
           </fieldset>
 
           <fieldset>
-            <legend>Pickup</legend>
-            <label class="full"><span>Pickup notes <span class="hint">(optional)</span></span>
-              <textarea name="pickup_notes" rows="2"></textarea>
-            </label>
-          </fieldset>
-
-          <fieldset>
             <legend>Frames</legend>
             <div id="frames" style="display: contents"></div>
             <button type="button" class="add-frame" id="add-frame">+ Add another frame</button>
@@ -578,7 +571,6 @@
     if (f.get('botcheck')) data.append('botcheck', 'on');
     data.append('Business Name', f.get('business'));
     data.append('Contact Name', f.get('contact'));
-    if (f.get('pickup_notes')) data.append('Pickup Notes', f.get('pickup_notes'));
     appendFrames(data, cards, true);
     if (await send(form, data)) {
       const business = f.get('business');
