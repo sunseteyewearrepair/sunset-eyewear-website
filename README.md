@@ -1,65 +1,30 @@
 # Sunset Eyewear Repair — website
 
-A plain HTML/CSS site with no build step. Every file in this folder gets published as-is.
-
-## Files
+A plain HTML/CSS site with no build step. Every file in this folder is published as-is.
 
 | File | What it is |
 |---|---|
 | `index.html` | Home page |
-| `services.html` | Services offered |
-| `mail-in.html` | How to mail in a repair, with a printable repair slip |
+| `services.html` | Services list |
+| `mail-in.html` | Quote request form, mail-in and drop-off steps, printable repair slip |
+| `bay-area.html` | San Francisco & Bay Area page (local search) |
+| `faq.html` | Frequently asked questions (shows up in Google as Q&A) |
 | `business.html` | Business account request form |
 | `404.html` | "Page not found" page |
-| `styles.css` | All colors, fonts and layout |
-| `main.js` | Mobile menu, print button, business form |
-| `assets/` | Logo and hero artwork |
+| `styles.css`, `main.js` | Look, mobile menu, forms, print button |
+| `assets/` | Logo, artwork, link-preview image |
+| `robots.txt`, `sitemap.xml` | Tell search engines which pages to index |
 
-## Things to fill in
+## How repairs work on the site
 
-The only placeholder left is your **shipping address** on `mail-in.html`. It shows as a yellow highlighted box; search for `class="todo"` to find it.
+1. Customer requests a quote (form opens their email to info@ — they attach photos).
+2. You reply with the exact repairs and price. They confirm.
+3. They mail or drop off at 2549 Irving St #415, San Francisco, CA 94122, with the repair slip.
 
-## How the business form works
+## Google checklist (do these once)
 
-When someone submits the form, their email app opens with a message to info@sunseteyewearrepair.com, pre-filled with their answers. The site doesn't need a server for this. If you'd rather have the form send automatically, without opening an email app, that can be added later with a small Cloudflare Worker.
-
----
-
-# Getting it live
-
-Do these steps in order. Step 1 can take a few hours to take effect, so start it first.
-
-## 1. Point your domain at Cloudflare
-
-You keep the domain at Squarespace. You're only changing who answers its DNS lookups.
-
-1. In **Cloudflare**, add a site (or "Onboard a domain"), enter `sunseteyewearrepair.com`, and choose the **Free** plan.
-2. Cloudflare shows you **two nameservers**. Copy them.
-3. In **Squarespace**, go to **Domains → sunseteyewearrepair.com → DNS**.
-   - If **DNSSEC** is turned on, turn it off first.
-   - Under **Nameservers**, choose **custom nameservers** and paste in Cloudflare's two nameservers, replacing Squarespace's.
-4. Go back to Cloudflare and click **Check nameservers**. Cloudflare emails you when the domain is active. This usually takes under an hour but can take up to 24 hours.
-
-## 2. Put the site on GitHub
-
-1. Create a new repository on GitHub, for example `sunset-eyewear-site`. It can be private.
-2. Click **Add file → Upload files** and drag in everything from this folder, including the `assets` folder. Commit.
-
-## 3. Host it on Cloudflare
-
-1. In Cloudflare, go to **Workers & Pages → Create** and choose the option to **import / connect a Git repository**. Pick your new repo.
-2. Build settings: **no build command**. The output directory is the repo's root (`/`).
-3. Deploy. You get a temporary `*.pages.dev` or `*.workers.dev` link. Check the site there.
-4. Open **Custom domains** and add both `sunseteyewearrepair.com` and `www.sunseteyewearrepair.com`.
-
-From now on, any change you commit to GitHub goes live automatically within a minute or two.
-
-## 4. Business email forwarding (free)
-
-1. In Cloudflare, open your domain and go to **Email → Email Routing**. Enable it, and let Cloudflare add the MX and TXT records it asks for.
-2. Under **Destination addresses**, add the inbox you want mail delivered to, then click the verification link Cloudflare emails you.
-3. Under **Routing rules**, create two custom addresses:
-   - `info@sunseteyewearrepair.com` → your inbox
-4. Test it by sending an email to each address from a different account.
-
-Email Routing only *receives* mail. If you also want to *reply as* matt@ or info@, that needs a sending service, which can be set up next.
+1. **Google Search Console** — add the domain, verify with the DNS record in Cloudflare, submit `https://sunseteyewearrepair.com/sitemap.xml`, then use "URL inspection → Request indexing" on each page.
+2. **Google Business Profile** — category "Eyewear repair service" (or "Optical products manufacturer"/"Optician" if not offered). Add services, photos, website, and info@. Ask every customer for a Google review.
+3. **Bing Webmaster Tools** — import from Search Console in one click (also feeds DuckDuckGo and ChatGPT search).
+4. **Apple Business Connect** — puts you in Apple Maps.
+5. **Yelp, Nextdoor, BBB, Facebook page** — list the exact same name, address and website everywhere.

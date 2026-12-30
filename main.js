@@ -47,6 +47,37 @@
     });
   }
 
+  // Repair quote form: opens a pre-filled email to info@
+  var quote = document.getElementById("quote-form");
+  if (quote) {
+    quote.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!quote.reportValidity()) return;
+      var d = new FormData(quote);
+      var lines = [
+        "Name: " + d.get("name"),
+        "Email: " + d.get("email"),
+        "Phone: " + (d.get("phone") || "-"),
+        "Frame brand / model: " + (d.get("frame") || "-"),
+        "Sending by: " + d.get("method"),
+        "",
+        "What's wrong:",
+        d.get("problem"),
+        "",
+        "(Photos attached)"
+      ];
+      window.location.href =
+        "mailto:info@sunseteyewearrepair.com?subject=" +
+        encodeURIComponent("Repair quote request: " + d.get("name")) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      var status = document.getElementById("quote-status");
+      if (status) {
+        status.textContent =
+          "Your email app should open with your request filled in. Attach 2-3 photos of your glasses, then hit send. If nothing opened, email info@sunseteyewearrepair.com.";
+      }
+    });
+  }
+
   // Print button for the mail-in slip
   var printBtn = document.getElementById("print-slip");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });

@@ -362,3 +362,28 @@ textarea { min-height: 120px; resize: vertical; }
   body { background: #fff; }
   .print-area { border: 2px solid #000; }
 }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 780px; border-top: 3px solid var(--black); }
+.faq-item { border-bottom: 1px solid #e3d3c3; padding: 4px 0; }
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  padding: 18px 36px 18px 0;
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 1.6rem; color: var(--red); }
+.faq-item[open] summary::after { content: "\2013"; }
+.faq-item p { margin: 0 0 20px; color: var(--muted); max-width: 66ch; }
+
+/* ---------- Bay Area city list ---------- */
+.area-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 24px; }
+.area-list li { padding: 6px 0 6px 22px; position: relative; break-inside: avoid; }
+.area-list li::before { content: ""; position: absolute; left: 0; top: 15px; width: 10px; height: 10px; background: var(--red); }
+
+.page-hero .btn-row { margin-top: 20px; }

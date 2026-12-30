@@ -1,494 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunset Eyewear Repair — San Francisco Eyeglass Frame Repair</title>
-<link rel="canonical" href="https://sunseteyewearrepair.com/">
-<meta name="description" content="Sunset Eyewear Repair: precision eyeglass frame repair in San Francisco. Opening January 5, 2027. Open Tuesday and Friday, 11 AM to 5 PM. Free pickup and delivery for San Francisco wholesale accounts. Mail-in repair for individuals.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --orange: #F58A1F;
-    --orange-deep: #E8701A;
-    --red: #C62828;
-    --cream: #FFF6EA;
-    --gold: #FFE2B8;
-    --ink: #1A1A1A;
-    --rule: #F2C9A0;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glasses Repair San Francisco &amp; Mail-In | Sunset Eyewear Repair</title>
+  <meta name="description" content="Glasses repair in San Francisco with drop-off in the Sunset, plus mail-in eyeglass repair from anywhere in the US. Hinges, soldering, arms and more.">
+  <link rel="canonical" href="https://sunseteyewearrepair.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sunset Eyewear Repair">
+  <meta property="og:title" content="Glasses Repair San Francisco &amp; Mail-In | Sunset Eyewear Repair">
+  <meta property="og:description" content="Glasses repair in San Francisco with drop-off in the Sunset, plus mail-in eyeglass repair from anywhere in the US. Hinges, soldering, arms and more.">
+  <meta property="og:url" content="https://sunseteyewearrepair.com/">
+  <meta property="og:image" content="https://sunseteyewearrepair.com/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e0b0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://sunseteyewearrepair.com/#business",
+  "name": "Sunset Eyewear Repair",
+  "description": "Eyeglass and sunglasses repair in San Francisco, with in-person drop-off in the Sunset District and mail-in glasses repair from anywhere in the United States.",
+  "url": "https://sunseteyewearrepair.com/",
+  "logo": "https://sunseteyewearrepair.com/assets/logo.svg",
+  "image": "https://sunseteyewearrepair.com/assets/share.png",
+  "email": "info@sunseteyewearrepair.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2549 Irving St #415",
+    "addressLocality": "San Francisco",
+    "addressRegion": "CA",
+    "postalCode": "94122",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "San Francisco"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "San Francisco Bay Area"
+    },
+    {
+      "@type": "Country",
+      "name": "United States"
+    }
+  ],
+  "knowsAbout": [
+    "glasses repair",
+    "eyeglass repair",
+    "sunglasses repair",
+    "eyeglass frame repair",
+    "eyeglass hinge repair",
+    "frame soldering",
+    "mail-in glasses repair"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Eyewear repair services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Eyeglass hinge repair"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Metal frame soldering"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Temple (arm) repair"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Frame straightening and alignment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Nose pad replacement"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Glasses tune-up"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mail-in glasses repair"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Wholesale eyewear repair for optical shops"
+        }
+      }
+    ]
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Poppins", system-ui, sans-serif;
-    background: var(--orange);
-    color: var(--ink);
-    line-height: 1.6;
-    padding: 18px;
-    min-height: 100vh;
-  }
-
-  /* Red rounded double trim around the whole page */
-  .frame {
-    border: 5px solid var(--red);
-    border-radius: 26px;
-    padding: 7px;
-    min-height: calc(100vh - 36px);
-  }
-  .frame-inner {
-    border: 1.5px solid var(--red);
-    border-radius: 18px;
-    min-height: calc(100vh - 64px);
-    display: flex;
-    flex-direction: column;
-  }
-  .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 24px; }
-
-  /* Header */
-  header.wrap { text-align: center; padding: 56px 24px 36px; color: #fff; }
-  .sun { display: block; margin: 0 auto 18px; }
-  h1 {
-    font-weight: 700;
-    font-size: clamp(2rem, 5.5vw, 3.2rem);
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-  }
-  .tagline { font-weight: 300; font-size: 1.1rem; line-height: 1.2; margin-top: 30px; }
-
-  /* Opening banner */
-  .banner {
-    background: var(--red);
-    color: #fff;
-    border-radius: 16px;
-    text-align: center;
-    padding: 22px 20px;
-    margin-bottom: 36px;
-  }
-  .banner strong { display: block; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; }
-  .banner span { font-size: 0.95rem; opacity: 0.95; }
-
-  /* Section headings */
-  h2 {
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 18px;
-  }
-
-  /* Service cards */
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
-  .card { background: var(--cream); border-radius: 14px; padding: 20px 22px; }
-  .card h3 {
-    color: var(--red);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .card ul { list-style: none; }
-  .card li { font-size: 0.95rem; padding: 3px 0; }
-
-  .services { margin-bottom: 18px; padding: 24px 28px; }
-  .services ul { columns: 2; column-gap: 40px; }
-  .services li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-  .note { text-align: center; color: #fff; font-size: 0.95rem; margin-bottom: 36px; }
-
-  /* Delivery strip */
-  .strip {
-    background: var(--gold);
-    border: 2px solid var(--red);
-    border-radius: 14px;
-    text-align: center;
-    color: var(--red);
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: 0.04em;
-    padding: 14px 16px;
-    margin-bottom: 44px;
-  }
-
-  /* Business accounts */
-  .accounts {
-    background: var(--cream);
-    border-radius: 16px;
-    text-align: center;
-    padding: 30px 24px;
-    margin-bottom: 52px;
-  }
-  .accounts h2 { color: var(--red); margin-bottom: 10px; }
-  .accounts p { max-width: 520px; margin: 0 auto 6px; font-size: 0.97rem; }
-  .accounts .small { color: #6b4a33; font-size: 0.88rem; margin-bottom: 20px; }
-  .btn {
-    display: inline-block;
-    background: var(--red);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 12px 28px;
-    border-radius: 999px;
-    transition: background 0.15s ease;
-  }
-  .btn:hover, .btn:focus { background: var(--ink); }
-  button.btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
-  button.btn:disabled { opacity: 0.6; cursor: wait; }
-
-  /* Account request form */
-  .account-form { max-width: 560px; margin: 0 auto; text-align: left; }
-  .account-form fieldset {
-    border: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 14px;
-    margin-bottom: 22px;
-  }
-  .account-form legend {
-    color: var(--red);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    width: 100%;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .account-form label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 500; gap: 4px; }
-  .account-form label.full { grid-column: 1 / -1; }
-  .account-form input[type="text"],
-  .account-form input[type="tel"],
-  .account-form input[type="email"] {
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 400;
-    padding: 10px 12px;
-    border: 1.5px solid var(--rule);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--ink);
-    width: 100%;
-  }
-  .account-form input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
-  .account-form .trap { display: none; }
-  .account-form label[hidden], .account-form [data-individual][hidden] { display: none; }
-  .addr { display: flex; flex-direction: column; gap: 5px; }
-  .addr .city { font-weight: 400; font-size: 0.95rem; color: #6b4a33; padding-left: 2px; margin-bottom: 8px; }
-  .account-form select,
-  .account-form input[type="date"],
-  .account-form textarea {
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 400;
-    padding: 10px 12px;
-    border: 1.5px solid var(--rule);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--ink);
-    width: 100%;
-  }
-  .account-form textarea { resize: vertical; min-height: 64px; }
-  .account-form select:focus, .account-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
-  .account-form .hint { font-weight: 400; color: #6b4a33; font-size: 0.8rem; }
-
-  /* Wholesale / individual toggle */
-  .choice { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .choice label {
-    flex-direction: row; align-items: center; justify-content: center; gap: 8px;
-    border: 1.5px solid var(--rule); border-radius: 10px; background: #fff;
-    padding: 11px 10px; cursor: pointer; font-size: 0.92rem;
-  }
-  .choice label:has(input:checked) { border-color: var(--red); background: #fdeee4; color: var(--red); }
-  .choice input { accent-color: var(--red); }
-  .after-choice { display: contents; }
-  .after-choice[hidden] { display: none; }
-  .type-prompt { grid-column: 1 / -1; font-size: 0.85rem; color: #6b4a33; text-align: center; }
-  .type-prompt[hidden] { display: none; }
-  .type-note[hidden] { display: none; }
-  .type-note { grid-column: 1 / -1; font-size: 0.85rem; color: #6b4a33; text-align: center; margin-top: -2px; }
-
-  /* Frame cards */
-  .frame-card {
-    grid-column: 1 / -1;
-    border: 1.5px solid var(--rule);
-    border-radius: 12px;
-    background: #fffaf3;
-    padding: 14px 14px 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 14px;
-  }
-  .frame-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-  .frame-head strong { color: var(--red); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
-  .link-btn { background: none; border: 0; font: inherit; font-size: 0.82rem; color: #6b4a33; text-decoration: underline; cursor: pointer; }
-  .repairs { grid-column: 1 / -1; border: 0; }
-  .repairs > span { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
-  .repairs .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
-  .repairs .opts label { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; font-size: 0.86rem; }
-  .repairs input, .rush input { accent-color: var(--red); width: 15px; height: 15px; }
-  .rush { grid-column: 1 / -1; flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 400 !important; }
-  .add-frame {
-    grid-column: 1 / -1;
-    font: inherit; font-size: 0.9rem; font-weight: 500;
-    color: var(--red); background: #fff;
-    border: 1.5px dashed var(--red); border-radius: 10px;
-    padding: 10px; cursor: pointer;
-  }
-  .add-frame:hover { background: #fdeee4; }
-  .add-frame[hidden] { display: none; }
-  .pickup { margin-bottom: 28px; }
-  .account-form .btn { display: block; margin: 4px auto 0; }
-  .form-status { text-align: center; font-size: 0.92rem; margin-top: 14px; min-height: 1.4em; }
-  .form-status.ok { color: #2E7D32; font-weight: 500; }
-  .form-status.err { color: var(--red); font-weight: 500; }
-
-  /* Footer */
-  footer {
-    margin-top: auto;
-    background: var(--orange-deep);
-    border-radius: 0 0 17px 17px;
-    text-align: center;
-    color: #fff;
-    padding: 26px 20px;
-  }
-  footer a { color: var(--gold); font-weight: 700; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  footer .fine { font-size: 0.82rem; margin-top: 6px; opacity: 0.9; }
-
-  @media (max-width: 640px) {
-    body { padding: 10px; }
-    .frame { border-width: 4px; border-radius: 20px; padding: 5px; }
-    .frame-inner { border-radius: 14px; }
-    .services ul { columns: 1; }
-    .account-form fieldset { grid-template-columns: 1fr; }
-    .frame-card { grid-template-columns: 1fr; }
-    .repairs .opts { grid-template-columns: 1fr 1fr; }
-    header.wrap { padding: 40px 16px 36px; }
-  }
-  .banner .hours { display: block; font-size: 1rem; font-weight: 500; margin: 4px 0 2px; opacity: 1; }
-  .cta { margin: -12px auto 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 360px; }
-  .cta .btn.big { width: 100%; text-align: center; font-size: 1.15rem; padding: 17px 24px; border: 0; font-family: inherit; cursor: pointer; }
-  .gate { width: 100%; background: var(--cream); border-radius: 14px; padding: 14px 16px 12px; }
-  .gate[hidden] { display: none; }
-  .gate label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
-  .gate-row { display: flex; flex-direction: column; gap: 10px; }
-  .gate-row input { width: 100%; font: inherit; font-size: 0.95rem; padding: 10px 12px; border: 1.5px solid var(--rule); border-radius: 10px; background: #fff; }
-  .gate-row input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 138, 31, 0.25); }
-  .cta .gate-row .btn { width: 100%; font-size: 1.05rem !important; padding: 13px 18px; border: 0; font: inherit; font-weight: 500; cursor: pointer; background: var(--red); color: #fff; box-shadow: none; }
-  .cta .gate-row .btn:hover, .cta .gate-row .btn:focus { background: var(--ink); color: #fff; }
-  .gate-msg { font-size: 0.85rem; color: var(--red); min-height: 1.2em; margin-top: 6px; text-align: center; }
-  .cta .btn { background: var(--cream); color: var(--red); font-weight: 700; padding: 13px 32px; box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
-  .cta .btn:hover, .cta .btn:focus { background: #fff; color: var(--ink); }
-  .home-link { color: #fff; text-decoration: none; }
-  .back { display: inline-block; color: #fff; font-size: 0.9rem; text-decoration: none; margin-bottom: 18px; }
-  .back:hover { text-decoration: underline; }
-</style>
+}
+  </script>
 </head>
 <body>
-<div class="frame">
-  <div class="frame-inner">
 
-    <header class="wrap">
-      <svg class="sun" width="96" height="40" viewBox="0 0 96 40" aria-hidden="true">
-        <path d="M24 34 A24 24 0 0 1 72 34 Z" fill="#FFE2B8"/>
-        <rect x="6" y="33" width="84" height="3" rx="1.5" fill="#FFE2B8"/>
-      </svg>
-      <h1>SUNSET EYEWEAR REPAIR</h1>
-      <p class="tagline">San Francisco</p>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Sunset Eyewear Repair home">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">Sunset<span>Eyewear Repair</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="mail-in.html">Mail-In &amp; Drop-Off</a>
+        <a href="faq.html">FAQ</a>
+        <a href="business.html">Business Accounts</a>
+        <a class="btn btn-sunset" href="mail-in.html#quote">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="wrap">
-      <div class="banner">
-        <strong>OPENING JANUARY 5TH, 2027</strong>
-        <span class="hours">Tuesday &amp; Friday &bull; 11 AM &ndash; 5 PM</span>
-        <span>Limited wholesale account availability</span>
-      </div>
-
-      <div class="cta">
-        <a class="btn big" href="/mail-in">Mail-In Repair</a>
-        <button class="btn big" type="button" id="wholesale-toggle" aria-expanded="false" aria-controls="wholesale-gate">Wholesale Pickup</button>
-        <form class="gate" id="wholesale-gate" hidden>
-          <label for="gate-name">Wholesale account name</label>
-          <div class="gate-row">
-            <input type="text" id="gate-name" autocomplete="organization" required>
-            <button class="btn" type="submit">Continue</button>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Glasses repair &middot; San Francisco &amp; nationwide by mail</span>
+          <h1>Frames that feel <em>new</em> again.</h1>
+          <p class="lede">Broken hinge, snapped bridge, bent arms: get a quote, then mail your glasses in or drop them off in San Francisco. Your favorite frames come back looking, fitting and feeling like the day you got them.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mail-in.html#quote">Get a repair quote</a>
+            <a class="btn btn-ghost" href="services.html">See what we fix</a>
           </div>
-          <p class="gate-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-
-      <section aria-labelledby="services">
-        <h2 id="services">Services</h2>
-        <div class="card services">
-          <ul>
-            <li>Weld</li>
-            <li>Acetate mend</li>
-            <li>Hinge repair</li>
-            <li>Rivet repair</li>
-            <li>Screw extraction &amp; screw lock</li>
-            <li>Polish</li>
-            <li>Matte finish</li>
-            <li>Paint touch-up</li>
-            <li>AR coating removal</li>
-            <li>Nosepad arm addition</li>
-            <li>General repairs</li>
-          </ul>
         </div>
-        <p class="note">Quotes for mail-in orders provided upon evaluation.</p>
-      </section>
+        <img class="hero-art" src="assets/hero-sun.svg" alt="" width="400" height="400">
+      </div>
+    </section>
 
-      <div class="strip">FREE PICKUP &amp; DELIVERY FOR SAN FRANCISCO WHOLESALE ACCOUNTS</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Eyeglass &amp; sunglasses repair</span>
+          <h2>Repair over replace.</h2>
+          <p>Good frames are worth saving. Whether it's a pair you love or a pair you can't easily replace, we take the time to do the repair right.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card card-accent">
+            <h3>Hinges &amp; Temples</h3>
+            <p>Loose or broken hinges and arms, repaired so your frames open, close and fit properly again.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Frame Soldering</h3>
+            <p>Snapped bridges and broken joints on metal frames, rejoined with a strong, clean repair.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Tune-Ups &amp; Parts</h3>
+            <p>Straightening, alignment, nose pads and screws: the small fixes that make a big difference.</p>
+          </div>
+        </div>
+        <div class="btn-row"><a class="btn btn-ghost" href="services.html">All services</a></div>
+      </div>
+    </section>
 
-      <section class="accounts" aria-labelledby="business">
-        <h2 id="business">Request a Wholesale Account</h2>
-        <p>For optical shops and optometry offices.</p>
-        <p class="small">Limited accounts available &bull; 20% off first two months</p>
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Price confirmed before you send.</h2>
+          <p>No surprises: you know exactly what's being repaired and what it costs before your glasses leave your hands.</p>
+        </div>
+        <div class="steps grid-3">
+          <div class="step">
+            <h3>Get a quote</h3>
+            <p>Email photos of your frames and what's wrong. You'll get back the exact repairs and the price.</p>
+          </div>
+          <div class="step">
+            <h3>Confirm, then send</h3>
+            <p>Once you confirm the price and repairs, mail your glasses in or drop them off in San Francisco.</p>
+          </div>
+          <div class="step">
+            <h3>Back to you</h3>
+            <p>Only the repairs you confirmed are done. Your frames come back fixed and ready to wear.</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-sunset" href="mail-in.html">Mail-in &amp; drop-off details</a>
+        </div>
+      </div>
+    </section>
 
-        <form id="account-form" class="account-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="subject" value="New Wholesale Account Request">
-          <!-- Spam trap: hidden from people, bots fill it in -->
-          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
+    <section class="section-tight">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:start;gap:40px;">
+          <div>
+            <span class="eyebrow">San Francisco &amp; the Bay Area</span>
+            <h2>Local glasses repair in the Sunset.</h2>
+          </div>
+          <div>
+            <p>Drop off your glasses at <strong>2549 Irving St #415, San Francisco, CA 94122</strong> once your quote is confirmed, or mail them in from anywhere in the Bay Area or across the US.</p>
+            <p style="margin:0"><a href="bay-area.html">Glasses repair in San Francisco &amp; the Bay Area &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <fieldset>
-            <legend>Business</legend>
-            <label class="full">Business name
-              <input type="text" name="Business Name" autocomplete="organization" required>
-            </label>
-            <label class="full">Address
-              <span class="addr">
-                <input type="text" name="Address" autocomplete="street-address" required>
-                <span class="city">San Francisco, CA</span>
-              </span>
-            </label>
-          </fieldset>
+    <section class="band">
+      <div class="container band-inner">
+        <div>
+          <h2>Optical shop? <span>Let's work together.</span></h2>
+          <p>Business accounts for San Francisco optical shops and practices include free pickup and delivery anywhere in the city.</p>
+        </div>
+        <a class="btn btn-sunset" href="business.html">Set up a business account</a>
+      </div>
+    </section>
+  </main>
 
-          <fieldset>
-            <legend>Contact</legend>
-            <label class="full">Contact name
-              <input type="text" name="Contact Name" autocomplete="name" required>
-            </label>
-            <label>Phone
-              <input type="tel" name="Phone" autocomplete="tel" required>
-            </label>
-            <label>Email
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-          </fieldset>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" width="40" height="40">
+          <span class="brand-name">Sunset<span>Eyewear Repair</span></span>
+        </a>
+        <p style="margin-top:16px;max-width:36ch;">Glasses and sunglasses repair in San Francisco, and by mail from anywhere in the US.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="mail-in.html">Mail-In &amp; Drop-Off</a></li>
+          <li><a href="bay-area.html">San Francisco &amp; Bay Area</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="business.html">Business Accounts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a></li>
+          <li><address style="font-style:normal">2549 Irving St #415<br>San Francisco, CA 94122</address></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=2549+Irving+St+San+Francisco+CA+94122" rel="noopener">Open in Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span id="year">2026</span> Sunset Eyewear Repair &middot; San Francisco, CA</div>
+  </footer>
 
-          <button class="btn" type="submit">Request an Account</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <a href="mailto:info@sunseteyewearrepair.com">info@sunseteyewearrepair.com</a>
-      <p class="fine">Sunset Eyewear Repair &bull; San Francisco &bull; Tuesday &amp; Friday, 11 AM &ndash; 5 PM</p>
-    </footer>
-
-  </div>
-</div>
-<script>
-  // Both forms send through Web3Forms, which emails each submission to the address tied to the access key.
-  const ACCESS_KEY = 'd47ee892-b966-4a86-82cc-3cff336007df';
-  const ENDPOINT = 'https://api.web3forms.com/submit';
-
-  async function send(form, data) {
-    const statusEl = form.querySelector('.form-status');
-    const button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    statusEl.className = 'form-status';
-    statusEl.textContent = 'Sending…';
-    try {
-      data.append('access_key', ACCESS_KEY);
-      data.append('from_name', 'Sunset Eyewear Repair Website');
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
-      const out = await res.json();
-      if (!res.ok || !out.success) throw new Error(out.message || 'Request failed');
-      statusEl.className = 'form-status ok';
-      return true;
-    } catch (err) {
-      statusEl.className = 'form-status err';
-      statusEl.textContent = 'Request not sent. Please email info@sunseteyewearrepair.com.';
-      return false;
-    } finally {
-      button.disabled = false;
-    }
-  }
-
-  /* ---------- Wholesale account request ---------- */
-  const accountForm = document.getElementById('account-form');
-  accountForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const data = new FormData(accountForm);
-    data.set('Address', `${data.get('Address')}, San Francisco, CA`);
-    if (await send(accountForm, data)) {
-      accountForm.reset();
-      accountForm.querySelector('.form-status').textContent = 'Request received. Thank you.';
-    }
-  });
-
-
-  /* ---------- Wholesale account check ---------- */
-  // Reads the published Google Sheet: column A = account name, columns B, C, D... = other spellings.
-  const ACCOUNTS_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQfoKyZGgRD5ioWgDmy_ws5YoyHDchTCyX4W2SPIspBkwPeFrOaXapIgKMl12mQ-zyYvE9AX5_IkDUK/pub?gid=0&single=true&output=csv';
-  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
-  function parseCSV(text) {
-    const rows = []; let row = [], cell = '', q = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text.charAt(i);
-      if (q) {
-        if (ch === '"' && text.charAt(i + 1) === '"') { cell += '"'; i++; }
-        else if (ch === '"') q = false;
-        else cell += ch;
-      } else if (ch === '"') q = true;
-      else if (ch === ',') { row.push(cell); cell = ''; }
-      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-      else if (ch !== '\r') cell += ch;
-    }
-    row.push(cell); rows.push(row);
-    return rows;
-  }
-  async function findAccount(typed) {
-    const res = await fetch(ACCOUNTS_SHEET_URL, { cache: 'no-store' });
-    if (!res.ok) throw new Error('list unavailable');
-    const want = norm(typed);
-    if (!want) return null;
-    for (const cells of parseCSV(await res.text())) {
-      // A cell may hold several spellings separated by commas, semicolons, slashes or line breaks
-      const names = cells.flatMap(c => c.split(/[,;\/\n]/)).map(c => c.trim()).filter(Boolean);
-      if (!names.length || norm(names[0]) === 'accountname') continue;
-      if (names.some(n => norm(n) === want)) return names[0];
-    }
-    return null;
-  }
-
-  const toggle = document.getElementById('wholesale-toggle');
-  const gate = document.getElementById('wholesale-gate');
-  const gateMsg = gate.querySelector('.gate-msg');
-  toggle.addEventListener('click', () => {
-    gate.hidden = !gate.hidden;
-    toggle.setAttribute('aria-expanded', String(!gate.hidden));
-    if (!gate.hidden) document.getElementById('gate-name').focus();
-  });
-  gate.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    gateMsg.textContent = 'Checking…';
-    try {
-      const account = await findAccount(document.getElementById('gate-name').value);
-      if (!account) { gateMsg.textContent = 'Account not found. Contact info@sunseteyewearrepair.com.'; return; }
-      window.location.href = '/pickup?account=' + encodeURIComponent(document.getElementById('gate-name').value.trim());
-    } catch (err) {
-      gateMsg.textContent = 'Unable to check right now. Please email info@sunseteyewearrepair.com.';
-    }
-  });
-</script>
+  <script src="main.js"></script>
 </body>
 </html>
